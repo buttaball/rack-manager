@@ -4,7 +4,7 @@
   python3 farm_stats.py dump     print the same JSON once (for testing)
 
 Numbers and clip titles only. The database is opened read only for every request and never written
-(Jack, 2026-12-10: the rack voice must not be able to touch anything, only tell how things are doing).
+(the owner, 2026-12-10: the rack voice must not be able to touch anything, only tell how things are doing).
 """
 from __future__ import annotations
 

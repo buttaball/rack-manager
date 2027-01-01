@@ -1,5 +1,5 @@
 """What the rack can see. Every check here only looks: HTTP GETs, nvidia-smi, systemctl is-active, files in /proc.
-Nothing in this file can change anything (Jack, 2026-12-10: "I don't want it to be able to really touch anything").
+Nothing in this file can change anything (the owner, 2026-12-10: "I don't want it to be able to really touch anything").
 
 snapshot()  the full picture, handed to the brain with every question (a few seconds old at most)
 quick()     one short line for the bottom of the screen
@@ -16,7 +16,7 @@ import urllib.request
 
 ENGINES = [
     ("pascal, Qwen4 35B (this screen's brain)", "http://127.0.0.1:11462/health"),
-    ("volta, Jack's main brain", "http://volta:11460/health"),
+    ("volta, the owner's main brain", "http://volta:11460/health"),
 ]
 SERVICES = [
     ("AUTOGOD core on Pantheon (CT 110)", "http://pantheon:11500/health"),
@@ -147,7 +147,7 @@ def snapshot() -> str:
 
 
 def quick() -> str:
-    """'pascal brain up · volta up · core up' in words, never color alone (Jack is colorblind)."""
+    """'pascal brain up · volta up · core up' in words, never color alone."""
     checks = [("brain", ENGINES[1][1]), ("volta", ENGINES[2][1]), ("core", SERVICES[0][1])]
 
     def one(c):

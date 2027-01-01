@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""rack-manager: the voice at Jack's server rack (pascal's GTX 1660 monitor and its speakers).
+"""rack-manager: the voice at the owner's server rack (pascal's GTX 1660 monitor and its speakers).
 
-Jack, 2026-12-10: "it's supposed to just be like a manager for my whole setup ... I'm supposed to ask how's my farm
+The owner, 2026-12-10: "it's supposed to just be like a manager for my whole setup ... I'm supposed to ask how's my farm
 doing ... I don't want it to be able to really touch anything, just tell me how everything's doing."
 
 Hold space and talk, or just talk after rackeye says hi to whoever walked in. Kyutai (:11470) turns speech into words,
@@ -38,7 +38,7 @@ import status
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAIN = os.environ.get("RM_BRAIN", "http://127.0.0.1:11462/v1/chat/completions")
-# pascal's brain is down while farm-whisper borrows its card (~5 min, ~15x a day): then volta answers (Jack, 2026-12-10)
+# pascal's brain is down while farm-whisper borrows its card (~5 min, ~15x a day): then volta answers (the owner, 2026-12-10)
 BACKUP = os.environ.get("RM_BACKUP", "http://volta:11460/v1/chat/completions")
 STT = os.environ.get("RM_STT", "127.0.0.1:11470")
 TTS = os.environ.get("RM_TTS", "http://127.0.0.1:11472/v1/audio/speech")
@@ -528,7 +528,7 @@ class App:
 
     def backdrop(self) -> None:
         """The AUTOGOD logo and smoke as one still picture behind the words (kitty's graphics protocol, under the
-        text). Jack, 2026-12-10: keep the logo and smoke, "but don't bring the animations"."""
+        text). The owner, 2026-12-10: keep the logo and smoke, "but don't bring the animations"."""
         if not os.path.exists(BACKDROP):
             return
         w, h = shutil.get_terminal_size((100, 30))
