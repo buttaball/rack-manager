@@ -15,8 +15,7 @@ import time
 import urllib.request
 
 ENGINES = [
-    ("pascal copy A, Qwen4 35B", "http://127.0.0.1:11462/health"),
-    ("pascal copy B, Qwen4 35B (this screen's brain)", "http://127.0.0.1:11464/health"),
+    ("pascal, Qwen4 35B (this screen's brain)", "http://127.0.0.1:11462/health"),
     ("volta, Jack's main brain", "http://volta:11460/health"),
 ]
 SERVICES = [

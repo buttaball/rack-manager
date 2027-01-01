@@ -5,7 +5,7 @@ Jack, 2026-12-10: "it's supposed to just be like a manager for my whole setup ..
 doing ... I don't want it to be able to really touch anything, just tell me how everything's doing."
 
 Hold space and talk, or just talk after rackeye says hi to whoever walked in. Kyutai (:11470) turns speech into words,
-status.py takes a live snapshot, pascal's Qwen4 (copy B, :11464) answers, and Kokoro (:11472) says each sentence as
+status.py takes a live snapshot, pascal's Qwen4 (:11462) answers, and Kokoro (:11472) says each sentence as
 soon as it is written while the screen shows the words. After an answer the mic stays open for a follow-up.
 
 The brain is called straight on the engine, never through the pool: the pool pins AUTOGOD's system prompt on each
@@ -37,7 +37,7 @@ import urllib.request
 import status
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BRAIN = os.environ.get("RM_BRAIN", "http://127.0.0.1:11464/v1/chat/completions")
+BRAIN = os.environ.get("RM_BRAIN", "http://127.0.0.1:11462/v1/chat/completions")
 # pascal's brain is down while farm-whisper borrows its card (~5 min, ~15x a day): then volta answers (Jack, 2026-12-10)
 BACKUP = os.environ.get("RM_BACKUP", "http://volta:11460/v1/chat/completions")
 STT = os.environ.get("RM_STT", "127.0.0.1:11470")
